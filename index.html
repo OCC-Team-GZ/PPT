@@ -19,33 +19,20 @@
         extend: {
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'sans-serif'],
-          },
-          colors: {
-            obsidian: '#060913',
-            midnight: '#0c1222',
+            display: ['Plus Jakarta Sans', 'sans-serif']
           }
         }
       }
     };
   </script>
 
-  <!-- Font Awesome 6 -->
+  <!-- Font Awesome 6 CDN -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
-  <!-- Chart.js CDN -->
+  <!-- Chart.js 4 CDN -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 
   <style>
-    :root {
-      --glass-bg: rgba(15, 23, 42, 0.58);
-      --glass-border: rgba(148, 163, 184, 0.14);
-      --accent-indigo: #6366f1;
-      --accent-violet: #8b5cf6;
-      --accent-emerald: #10b981;
-      --accent-amber: #f59e0b;
-    }
-
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
@@ -57,71 +44,144 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background-color: #060913;
+      background-color: #050814;
       color: #f8fafc;
       font-family: 'Inter', sans-serif;
     }
 
-    /* Animated Ambient Background Orbs */
+    /* ============================================
+       LAYERED DARK MODE TEXTURED BACKGROUND
+       ============================================ */
+
+    /* 1. Aurora Mesh Gradient Orbs */
     .ambient-orb {
       position: fixed;
       border-radius: 9999px;
-      filter: blur(110px);
-      opacity: 0.28;
+      filter: blur(95px);
       pointer-events: none;
       z-index: 0;
       animation: floatOrb 18s ease-in-out infinite alternate;
     }
     .orb-1 {
-      width: 44vw;
-      height: 44vw;
-      top: -12vw;
-      left: -10vw;
-      background: radial-gradient(circle, #6366f1, transparent 70%);
+      width: 50vw;
+      height: 50vw;
+      top: -15vw;
+      left: -12vw;
+      opacity: 0.38;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.9), rgba(79, 70, 229, 0.32) 50%, transparent 72%);
     }
     .orb-2 {
-      width: 38vw;
-      height: 38vw;
-      bottom: -10vw;
-      right: -8vw;
-      background: radial-gradient(circle, #8b5cf6, transparent 70%);
+      width: 46vw;
+      height: 46vw;
+      bottom: -14vw;
+      right: -10vw;
+      opacity: 0.34;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.85), rgba(168, 85, 247, 0.28) 50%, transparent 72%);
       animation-delay: -6s;
     }
     .orb-3 {
-      width: 28vw;
-      height: 28vw;
-      top: 40%;
-      left: 52%;
-      background: radial-gradient(circle, #10b981, transparent 70%);
-      opacity: 0.14;
+      width: 36vw;
+      height: 36vw;
+      top: 32%;
+      left: 48%;
+      opacity: 0.24;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.72), rgba(6, 182, 212, 0.22) 52%, transparent 72%);
       animation-delay: -11s;
     }
 
     @keyframes floatOrb {
       0% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(3%, 4%) scale(1.06); }
-      100% { transform: translate(-3%, -2%) scale(0.96); }
+      50% { transform: translate(4%, 5%) scale(1.07); }
+      100% { transform: translate(-4%, -3%) scale(0.95); }
     }
 
-    /* Subtle Grid Overlay */
+    /* 2. Architectural Grid + Dot-Matrix with Soft Radial Mask */
     .bg-grid {
       position: fixed;
       inset: 0;
-      background-image:
-        linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
-      background-size: 48px 48px;
       pointer-events: none;
       z-index: 0;
+      background-image:
+        radial-gradient(rgba(148, 163, 184, 0.28) 1.15px, transparent 1.15px),
+        linear-gradient(to right, rgba(99, 102, 241, 0.10) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(99, 102, 241, 0.10) 1px, transparent 1px);
+      background-size: 24px 24px, 72px 72px, 72px 72px;
+      background-position: 0 0, -1px -1px, -1px -1px;
+      -webkit-mask-image: radial-gradient(ellipse 86% 80% at 50% 48%, #000 34%, rgba(0, 0, 0, 0.45) 74%, transparent 100%);
+      mask-image: radial-gradient(ellipse 86% 80% at 50% 48%, #000 34%, rgba(0, 0, 0, 0.45) 74%, transparent 100%);
     }
 
-    /* Glassmorphism Surface */
+    /* 3. Subtle Diagonal Geometric Lines */
+    .bg-diagonals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.24;
+      background-image: repeating-linear-gradient(
+        -32deg,
+        transparent 0px,
+        transparent 68px,
+        rgba(148, 163, 184, 0.09) 68px,
+        rgba(148, 163, 184, 0.09) 69px
+      );
+      -webkit-mask-image: linear-gradient(to bottom right, rgba(0, 0, 0, 0.85), transparent 45%, rgba(0, 0, 0, 0.75));
+      mask-image: linear-gradient(to bottom right, rgba(0, 0, 0, 0.85), transparent 45%, rgba(0, 0, 0, 0.75));
+    }
+
+    /* 4. Two Ambient Geometric Light Rings */
+    .bg-ring {
+      position: fixed;
+      border-radius: 9999px;
+      border: 1px solid rgba(129, 140, 248, 0.16);
+      box-shadow: inset 0 0 60px rgba(99, 102, 241, 0.06);
+      pointer-events: none;
+      z-index: 0;
+      top: 50%;
+      left: 50%;
+      animation: pulseRing 14s ease-in-out infinite alternate;
+    }
+    .ring-1 {
+      width: 56vw;
+      height: 56vw;
+    }
+    .ring-2 {
+      width: 82vw;
+      height: 82vw;
+      border-style: dashed;
+      border-color: rgba(139, 92, 246, 0.13);
+      animation-delay: -5s;
+    }
+    @keyframes pulseRing {
+      0% { transform: translate(-50%, -50%) scale(0.98) rotate(0deg); opacity: 0.55; }
+      100% { transform: translate(-50%, -50%) scale(1.03) rotate(6deg); opacity: 0.9; }
+    }
+
+    /* 5. SVG Film Grain / Matte Noise Overlay */
+    .bg-noise {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.15;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.95'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 200px 200px;
+    }
+
+    /* ============================================
+       GLASSMORPHISM CARDS
+       ============================================ */
     .glass-card {
-      background: var(--glass-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--glass-border);
-      box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.65);
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.74), rgba(15, 23, 42, 0.50));
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      box-shadow:
+        0 20px 50px -20px rgba(0, 0, 0, 0.8),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.11),
+        inset 0 -1px 0 0 rgba(15, 23, 42, 0.45);
     }
 
     .glass-card-hover {
@@ -131,11 +191,15 @@
     }
     .glass-card-hover:hover {
       transform: translateY(-4px);
-      border-color: rgba(139, 92, 246, 0.45);
-      box-shadow: 0 24px 60px -20px rgba(99, 102, 241, 0.28);
+      border-color: rgba(139, 92, 246, 0.55);
+      box-shadow:
+        0 24px 60px -18px rgba(99, 102, 241, 0.34),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
     }
 
-    /* Slides Viewport & Transitions */
+    /* ============================================
+       SLIDES & MOTION GRAPHIC TRANSITIONS
+       ============================================ */
     .slides-viewport {
       position: relative;
       width: 100%;
@@ -155,16 +219,15 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transform: translateY(28px) scale(0.985);
-      transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.56s cubic-bezier(0.22, 1, 0.36, 1),
-                  visibility 0.52s;
-      padding: 4.5rem 1.25rem 6.25rem;
+      transform: translateY(26px) scale(0.985);
+      transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.48s;
+      padding: 4.5rem 1.25rem 6.5rem;
     }
-
     @media (min-width: 768px) {
       .slide {
-        padding: 4.75rem 3rem 6.5rem;
+        padding: 4.75rem 3rem 6.75rem;
       }
     }
 
@@ -175,28 +238,28 @@
       transform: translateY(0) scale(1);
     }
 
-    /* Staggered Reveal Motion Graphic */
+    /* Staggered Reveal */
     .slide .reveal {
       opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(20px);
+      transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .slide.active .reveal {
       opacity: 1;
       transform: translateY(0);
     }
-    .slide.active .delay-1 { transition-delay: 0.08s; }
-    .slide.active .delay-2 { transition-delay: 0.16s; }
-    .slide.active .delay-3 { transition-delay: 0.24s; }
-    .slide.active .delay-4 { transition-delay: 0.32s; }
-    .slide.active .delay-5 { transition-delay: 0.40s; }
-    .slide.active .delay-6 { transition-delay: 0.48s; }
+    .slide.active .delay-1 { transition-delay: 0.06s; }
+    .slide.active .delay-2 { transition-delay: 0.14s; }
+    .slide.active .delay-3 { transition-delay: 0.22s; }
+    .slide.active .delay-4 { transition-delay: 0.30s; }
+    .slide.active .delay-5 { transition-delay: 0.38s; }
+    .slide.active .delay-6 { transition-delay: 0.46s; }
 
-    /* Animated Progress Bar Fill for Themes */
+    /* Animated Progress Bar Fill for Best Seller Themes */
     .theme-bar-fill {
       width: 0%;
-      transition: width 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     /* Gradient Text */
@@ -207,22 +270,10 @@
       background-clip: text;
     }
 
-    /* Custom Scrollbar for Slide Overflow */
-    .slide::-webkit-scrollbar {
-      width: 6px;
-    }
-    .slide::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    .slide::-webkit-scrollbar-thumb {
-      background: rgba(148, 163, 184, 0.25);
-      border-radius: 9999px;
-    }
-
-    /* Drawer Transition */
+    /* Sidebar Drawer */
     #nav-drawer {
       transform: translateX(-105%);
-      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
     }
     #nav-drawer.open {
       transform: translateX(0);
@@ -230,32 +281,44 @@
     #drawer-backdrop {
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.3s ease;
+      transition: opacity 0.28s ease;
     }
     #drawer-backdrop.open {
       opacity: 1;
       pointer-events: auto;
     }
+
+    /* Custom Scrollbar inside Slides */
+    .slide::-webkit-scrollbar { width: 6px; }
+    .slide::-webkit-scrollbar-track { background: transparent; }
+    .slide::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.28);
+      border-radius: 9999px;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-indigo-500/40 selection:text-white">
 
-  <!-- Ambient Background Layers -->
+  <!-- Layered Textured Background -->
   <div class="ambient-orb orb-1"></div>
   <div class="ambient-orb orb-2"></div>
   <div class="ambient-orb orb-3"></div>
+  <div class="bg-diagonals"></div>
+  <div class="bg-ring ring-1"></div>
+  <div class="bg-ring ring-2"></div>
   <div class="bg-grid"></div>
+  <div class="bg-noise"></div>
 
-  <!-- Top Progress Bar -->
+  <!-- Top Progress Line -->
   <div class="fixed top-0 left-0 right-0 h-1 bg-slate-800/70 z-50">
-    <div id="top-progress" class="h-full bg-gradient-to-r from-indigo-500 via-violet-500 to-emerald-400 transition-all duration-500 ease-out" style="width: 12.5%;"></div>
+    <div id="top-progress" class="h-full bg-gradient-to-r from-indigo-500 via-violet-500 to-emerald-400 transition-all duration-500 ease-out" style="width: 11.11%;"></div>
   </div>
 
   <!-- Top Header Bar -->
   <header class="fixed top-3 left-3 right-3 md:top-4 md:left-6 md:right-6 z-40 flex items-center justify-between pointer-events-none">
     <div class="flex items-center gap-2.5 pointer-events-auto">
       <button id="btn-menu" type="button" aria-label="Buka Menu Slide"
-        class="glass-card w-10 h-10 md:w-11 md:h-11 rounded-xl flex items-center justify-center text-slate-200 hover:text-white hover:border-indigo-400/50 transition cursor-pointer active:scale-95">
+        class="glass-card w-10 h-10 md:w-11 md:h-11 rounded-xl flex items-center justify-center text-slate-200 hover:text-white hover:border-indigo-400/60 transition cursor-pointer active:scale-95">
         <i class="fa-solid fa-bars text-base"></i>
       </button>
       <div class="hidden sm:flex items-center gap-2 glass-card px-3.5 py-2 rounded-xl">
@@ -266,34 +329,28 @@
 
     <div class="flex items-center gap-2 pointer-events-auto">
       <div class="glass-card px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-300">
-        <span id="header-slide-num" class="text-white">01</span> / 08
+        <span id="header-slide-num" class="text-white">1</span> / 9
       </div>
-      <button id="btn-fullscreen" type="button" aria-label="Layar Penuh"
-        class="glass-card w-10 h-10 md:w-11 md:h-11 rounded-xl flex items-center justify-center text-slate-200 hover:text-white hover:border-indigo-400/50 transition cursor-pointer active:scale-95">
-        <i id="icon-fullscreen" class="fa-solid fa-expand text-sm"></i>
-      </button>
     </div>
   </header>
 
-  <!-- Slide Drawer Backdrop -->
+  <!-- Sidebar Drawer Backdrop -->
   <div id="drawer-backdrop" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50"></div>
 
-  <!-- Sidebar Menu Drawer -->
+  <!-- Sidebar Navigation Drawer -->
   <aside id="nav-drawer" class="fixed top-0 left-0 bottom-0 w-72 sm:w-80 bg-slate-950/95 backdrop-blur-xl border-r border-slate-800/80 z-50 flex flex-col p-5 shadow-2xl">
     <div class="flex items-center justify-between pb-4 border-b border-slate-800/80">
       <div>
         <p class="text-[11px] font-bold uppercase tracking-widest text-indigo-400">Navigasi</p>
-        <h2 class="font-display font-bold text-lg text-white">Daftar Slide</h2>
+        <h2 class="font-display font-bold text-lg text-white">Daftar Slide (9)</h2>
       </div>
       <button id="btn-close-drawer" type="button" aria-label="Tutup Menu"
-        class="w-9 h-9 rounded-lg bg-slate-800/70 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition cursor-pointer">
+        class="w-9 h-9 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition cursor-pointer">
         <i class="fa-solid fa-xmark"></i>
       </button>
     </div>
 
-    <nav id="drawer-links" class="flex-1 overflow-y-auto py-4 space-y-1.5">
-      <!-- Generated by JS -->
-    </nav>
+    <nav id="drawer-links" class="flex-1 overflow-y-auto py-4 space-y-1.5"></nav>
 
     <div class="pt-4 border-t border-slate-800/80 text-xs text-slate-400 flex items-center justify-between">
       <span><i class="fa-solid fa-keyboard mr-1.5 text-indigo-400"></i>Panah / Spasi</span>
@@ -304,39 +361,39 @@
   <!-- Main Slides Viewport -->
   <main id="slides-viewport" class="slides-viewport">
 
-    <!-- ==================== SLIDE 1: COVER / HERO ==================== -->
-    <section class="slide active flex items-center justify-center" data-title="Cover &amp; Hero">
+    <!-- ==================== SLIDE 1: COVER ==================== -->
+    <section class="slide active flex items-center justify-center" data-title="Cover &amp; Judul">
       <div class="max-w-4xl w-full mx-auto text-center px-2">
-        <div class="reveal delay-1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card border-indigo-400/30 text-indigo-300 text-xs sm:text-sm font-semibold mb-6">
+        <div class="reveal delay-1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card border-indigo-400/35 text-indigo-300 text-xs sm:text-sm font-semibold mb-6">
           <i class="fa-solid fa-sparkles text-amber-400"></i>
-          <span>Laporan Evaluasi Tahunan &amp; Strategi 2027</span>
+          <span>Laporan Tahunan &amp; Roadmap</span>
         </div>
 
-        <h1 class="reveal delay-2 font-display font-extrabold text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.08] tracking-tight mb-6">
+        <h1 class="reveal delay-2 font-display font-extrabold text-3xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.1] tracking-tight mb-6">
           Evaluasi Website Invitation
-          <span class="block text-gradient mt-2">2026 &amp; Rencana 2027</span>
+          <span class="block text-gradient mt-2">2026 &amp; Rencana Strategis 2027</span>
         </h1>
 
-        <p class="reveal delay-3 text-slate-300 text-base sm:text-lg md:text-xl max-w-2xl mx-auto leading-relaxed mb-9">
-          Laporan Performa, Analisis Tema, Proker, Kendala &amp; Strategi
+        <p class="reveal delay-3 text-slate-300 text-sm sm:text-lg md:text-xl max-w-2xl mx-auto leading-relaxed mb-9">
+          Analisa performa orderan, tema terlaris, eksekusi program kerja, kendala operasional, jaringan partner, serta prioritas tindak lanjut 2027.
         </p>
 
         <div class="reveal delay-4 flex flex-col sm:flex-row items-center justify-center gap-3.5">
           <button type="button" onclick="goToSlide(1)"
-            class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-500 via-violet-500 to-purple-600 hover:from-indigo-400 hover:to-purple-500 text-white font-semibold text-base shadow-lg shadow-indigo-500/30 transition transform hover:-translate-y-0.5 active:scale-95 flex items-center justify-center gap-2.5 cursor-pointer">
+            class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-500 via-violet-500 to-emerald-500 hover:from-indigo-400 hover:to-emerald-400 text-white font-semibold text-base shadow-lg shadow-indigo-500/30 transition transform hover:-translate-y-0.5 active:scale-95 flex items-center justify-center gap-2.5 cursor-pointer">
             <span>Mulai Presentasi</span>
             <i class="fa-solid fa-arrow-right"></i>
           </button>
           <button type="button" onclick="openDrawer()"
             class="w-full sm:w-auto px-6 py-3.5 rounded-2xl glass-card hover:border-indigo-400/50 text-slate-200 font-semibold text-base transition flex items-center justify-center gap-2 cursor-pointer">
             <i class="fa-solid fa-list-ul text-indigo-400"></i>
-            <span>Lihat Daftar Isi</span>
+            <span>Daftar Slide</span>
           </button>
         </div>
 
         <div class="reveal delay-5 mt-12 flex flex-wrap items-center justify-center gap-6 text-xs sm:text-sm text-slate-400">
-          <span class="flex items-center gap-2"><i class="fa-solid fa-file-pdf text-rose-400"></i> Sumber: BAHAN UNTUK EVALUASI.pdf</span>
-          <span class="flex items-center gap-2"><i class="fa-solid fa-layer-group text-emerald-400"></i> 8 Slide Interaktif</span>
+          <span class="flex items-center gap-2"><i class="fa-solid fa-file-pdf text-rose-400"></i> BAHAN UNTUK EVALUASI.pdf</span>
+          <span class="flex items-center gap-2"><i class="fa-solid fa-layer-group text-emerald-400"></i> 9 Slide Interaktif</span>
         </div>
       </div>
     </section>
@@ -349,7 +406,6 @@
           <h2 class="font-display font-bold text-2xl sm:text-4xl text-white">Kinerja Utama Website Invitation</h2>
         </div>
 
-        <!-- KPI Grid -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5 mb-6">
           <!-- KPI 1 -->
           <div class="reveal delay-2 glass-card glass-card-hover rounded-2xl p-5 md:p-6">
@@ -357,32 +413,47 @@
               <span class="w-11 h-11 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center text-lg">
                 <i class="fa-solid fa-calendar-check"></i>
               </span>
-              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-800 text-slate-300">Jan–Nov 2025</span>
+              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-800/90 text-slate-300">Jan–Nov 2025</span>
             </div>
-            <p class="text-xs font-medium text-slate-400 mb-1">Total Orderan 2025</p>
+            <p class="text-xs font-medium text-slate-400 mb-1">Orderan 2025</p>
             <p class="font-display font-extrabold text-3xl sm:text-4xl text-white">
               <span class="counter" data-target="3871" data-format="id">0</span>
             </p>
-            <p class="text-xs text-slate-400 mt-2">Basis perbandingan tahun lalu</p>
+            <p class="text-xs text-slate-400 mt-2">Basis perbandingan YoY</p>
           </div>
 
           <!-- KPI 2 -->
-          <div class="reveal delay-3 glass-card glass-card-hover rounded-2xl p-5 md:p-6 border-rose-500/20">
+          <div class="reveal delay-3 glass-card glass-card-hover rounded-2xl p-5 md:p-6 border-violet-500/25">
             <div class="flex items-center justify-between mb-4">
-              <span class="w-11 h-11 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center text-lg">
-                <i class="fa-solid fa-chart-line"></i>
+              <span class="w-11 h-11 rounded-xl bg-violet-500/15 text-violet-400 flex items-center justify-center text-lg">
+                <i class="fa-solid fa-chart-simple"></i>
               </span>
-              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-300">-26,3%</span>
+              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-800/90 text-slate-300">Jan–Nov 2026</span>
             </div>
-            <p class="text-xs font-medium text-slate-400 mb-1">Total Orderan 2026 (Jan–Nov)</p>
+            <p class="text-xs font-medium text-slate-400 mb-1">Orderan 2026</p>
             <p class="font-display font-extrabold text-3xl sm:text-4xl text-white">
               <span class="counter" data-target="2853" data-format="id">0</span>
             </p>
-            <p class="text-xs text-rose-300 mt-2"><i class="fa-solid fa-arrow-trend-down mr-1"></i>Turun 1.018 orderan YoY</p>
+            <p class="text-xs text-slate-400 mt-2">Desember 2026 belum terisi</p>
           </div>
 
           <!-- KPI 3 -->
-          <div class="reveal delay-4 glass-card glass-card-hover rounded-2xl p-5 md:p-6 border-emerald-500/20">
+          <div class="reveal delay-4 glass-card glass-card-hover rounded-2xl p-5 md:p-6 border-rose-500/25">
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-11 h-11 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center text-lg">
+                <i class="fa-solid fa-arrow-trend-down"></i>
+              </span>
+              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-300">YoY</span>
+            </div>
+            <p class="text-xs font-medium text-slate-400 mb-1">Perubahan YoY</p>
+            <p class="font-display font-extrabold text-3xl sm:text-4xl text-rose-300">
+              -<span class="counter" data-target="26.3" data-decimals="1">0</span>%
+            </p>
+            <p class="text-xs text-rose-300 mt-2">Selisih -1.018 orderan</p>
+          </div>
+
+          <!-- KPI 4 -->
+          <div class="reveal delay-5 glass-card glass-card-hover rounded-2xl p-5 md:p-6 border-emerald-500/25">
             <div class="flex items-center justify-between mb-4">
               <span class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-lg">
                 <i class="fa-solid fa-circle-check"></i>
@@ -391,43 +462,27 @@
             </div>
             <p class="text-xs font-medium text-slate-400 mb-1">Proker 2026 Selesai</p>
             <p class="font-display font-extrabold text-3xl sm:text-4xl text-white">
-              <span class="counter" data-target="12">0</span><span class="text-slate-400 text-2xl"> / 12</span>
+              <span class="counter" data-target="12">0</span><span class="text-slate-400 text-2xl">/12</span>
             </p>
-            <p class="text-xs text-emerald-300 mt-2">Seluruh target kerja tuntas</p>
-          </div>
-
-          <!-- KPI 4 -->
-          <div class="reveal delay-5 glass-card glass-card-hover rounded-2xl p-5 md:p-6 border-amber-500/20">
-            <div class="flex items-center justify-between mb-4">
-              <span class="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-lg">
-                <i class="fa-solid fa-handshake"></i>
-              </span>
-              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300">6 Partner</span>
-            </div>
-            <p class="text-xs font-medium text-slate-400 mb-1">Total Orderan Partner 2026</p>
-            <p class="font-display font-extrabold text-3xl sm:text-4xl text-white">
-              <span class="counter" data-target="59">0</span>
-            </p>
-            <p class="text-xs text-amber-300 mt-2">Kontribusi dominan DIKITANIKAH</p>
+            <p class="text-xs text-emerald-300 mt-2">Seluruh program tuntas</p>
           </div>
         </div>
 
-        <!-- Warning Note Callout -->
         <div class="reveal delay-6 glass-card rounded-2xl p-4 sm:p-5 border-l-4 border-l-amber-400 flex flex-col sm:flex-row sm:items-center gap-3.5">
           <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0">
             <i class="fa-solid fa-triangle-exclamation text-lg"></i>
           </div>
           <div>
-            <h3 class="font-semibold text-sm sm:text-base text-amber-300">Catatan Kelengkapan Data</h3>
+            <h3 class="font-semibold text-sm sm:text-base text-amber-300">Catatan Kesiapan Dokumen</h3>
             <p class="text-xs sm:text-sm text-slate-300 mt-0.5 leading-relaxed">
-              Data <strong class="text-white">Desember 2026</strong> &amp; <strong class="text-white">Poin 5 (Kompetitor)</strong> masih belum lengkap, sehingga angka akhir tahun perlu diperbarui setelah data masuk.
+              <strong class="text-white">6 dari 7 poin</strong> berstatus SELESAI. Namun, <strong class="text-white">Poin 5 (Kompetitor)</strong> masih kosong dan data <strong class="text-white">Desember 2026</strong> belum terisi.
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== SLIDE 3: PERBANDINGAN ORDERAN CHART.JS ==================== -->
+    <!-- ==================== SLIDE 3: PERBANDINGAN ORDERAN ==================== -->
     <section class="slide flex items-center" data-title="Orderan 2025 vs 2026">
       <div class="max-w-6xl w-full mx-auto">
         <div class="reveal delay-1 flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
@@ -436,28 +491,36 @@
             <h2 class="font-display font-bold text-2xl sm:text-3xl md:text-4xl text-white">Perbandingan Orderan 2025 vs 2026</h2>
           </div>
           <div class="flex items-center gap-2">
-            <button type="button" id="btn-chart-line" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition cursor-pointer">Grafik Garis</button>
-            <button type="button" id="btn-chart-bar" class="px-3 py-1.5 rounded-lg text-xs font-semibold glass-card text-slate-300 hover:text-white transition cursor-pointer">Grafik Batang</button>
+            <button type="button" id="btn-chart-line" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition cursor-pointer">
+              <i class="fa-solid fa-chart-line mr-1.5"></i>Garis
+            </button>
+            <button type="button" id="btn-chart-bar" class="px-3.5 py-2 rounded-xl text-xs font-semibold glass-card text-slate-300 hover:text-white transition cursor-pointer">
+              <i class="fa-solid fa-chart-column mr-1.5"></i>Batang
+            </button>
           </div>
         </div>
 
         <div class="reveal delay-2 glass-card rounded-2xl p-4 sm:p-6 mb-4">
-          <div class="relative w-full h-[270px] sm:h-[320px] md:h-[350px]">
+          <div class="relative w-full h-[260px] sm:h-[315px] md:h-[345px]">
             <canvas id="ordersChart"></canvas>
           </div>
+          <p class="text-[11px] sm:text-xs text-slate-400 mt-3 text-center">
+            <i class="fa-solid fa-circle-info text-indigo-400 mr-1"></i>
+            Catatan: <strong class="text-slate-200">Desember 2025 = 297 orderan</strong> &bull; <strong class="text-amber-300">Desember 2026 belum terisi</strong>.
+          </p>
         </div>
 
         <div class="reveal delay-3 grid grid-cols-1 md:grid-cols-2 gap-3.5">
-          <div class="glass-card rounded-xl p-3.5 sm:p-4 border-l-4 border-l-emerald-400 flex items-start gap-3">
-            <i class="fa-solid fa-arrow-trend-up text-emerald-400 mt-0.5"></i>
-            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-              <strong class="text-emerald-300">Bulan Tumbuh:</strong> April (<strong>+56</strong>), Juli (<strong>+3</strong>), dan November (<strong>+11</strong>) mencatat kenaikan dibanding 2025. Oktober stagnan di 235.
-            </p>
-          </div>
           <div class="glass-card rounded-xl p-3.5 sm:p-4 border-l-4 border-l-rose-400 flex items-start gap-3">
             <i class="fa-solid fa-arrow-trend-down text-rose-400 mt-0.5"></i>
             <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-              <strong class="text-rose-300">Penurunan Tajam:</strong> Januari, Maret, Juni, dan September turun signifikan. Baris <em>Desember 2026</em> masih kosong.
+              <strong class="text-rose-300">Penurunan Tajam:</strong> Jan (456→216), Mar (374→209), Jun (320→182), dan Sep (412→237).
+            </p>
+          </div>
+          <div class="glass-card rounded-xl p-3.5 sm:p-4 border-l-4 border-l-emerald-400 flex items-start gap-3">
+            <i class="fa-solid fa-arrow-trend-up text-emerald-400 mt-0.5"></i>
+            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+              <strong class="text-emerald-300">Titik Terang:</strong> Apr (313→369), Jul (226→229), dan Nov (265→276) naik; Okt stagnan di 235.
             </p>
           </div>
         </div>
@@ -472,8 +535,7 @@
           <h2 class="font-display font-bold text-2xl sm:text-4xl text-white">5 Tema Best Seller 2026</h2>
         </div>
 
-        <div class="space-y-3.5 mb-7">
-          <!-- Rank 1 -->
+        <div class="space-y-3.5 mb-6">
           <div class="reveal delay-2 glass-card rounded-2xl p-4 sm:p-5 flex items-center gap-4">
             <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 font-display font-extrabold text-lg flex items-center justify-center shrink-0">1</div>
             <div class="flex-1 min-w-0">
@@ -487,7 +549,6 @@
             </div>
           </div>
 
-          <!-- Rank 2 -->
           <div class="reveal delay-3 glass-card rounded-2xl p-4 sm:p-5 flex items-center gap-4">
             <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-400 to-violet-500 text-white font-display font-extrabold text-lg flex items-center justify-center shrink-0">2</div>
             <div class="flex-1 min-w-0">
@@ -501,7 +562,6 @@
             </div>
           </div>
 
-          <!-- Rank 3 -->
           <div class="reveal delay-4 glass-card rounded-2xl p-4 sm:p-5 flex items-center gap-4">
             <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-500 text-slate-950 font-display font-extrabold text-lg flex items-center justify-center shrink-0">3</div>
             <div class="flex-1 min-w-0">
@@ -515,7 +575,6 @@
             </div>
           </div>
 
-          <!-- Rank 4 -->
           <div class="reveal delay-5 glass-card rounded-2xl p-4 sm:p-5 flex items-center gap-4">
             <div class="w-11 h-11 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 font-display font-extrabold text-lg flex items-center justify-center shrink-0">4</div>
             <div class="flex-1 min-w-0">
@@ -529,7 +588,6 @@
             </div>
           </div>
 
-          <!-- Rank 5 -->
           <div class="reveal delay-6 glass-card rounded-2xl p-4 sm:p-5 flex items-center gap-4">
             <div class="w-11 h-11 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 font-display font-extrabold text-lg flex items-center justify-center shrink-0">5</div>
             <div class="flex-1 min-w-0">
@@ -544,7 +602,6 @@
           </div>
         </div>
 
-        <!-- Supporting Theme Tags -->
         <div class="reveal delay-6 glass-card rounded-2xl p-4 sm:p-5">
           <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Tema Pendukung Lainnya</p>
           <div class="flex flex-wrap gap-2">
@@ -559,16 +616,16 @@
       </div>
     </section>
 
-    <!-- ==================== SLIDE 5: PROGRAM KERJA 2026 ==================== -->
-    <section class="slide flex items-center" data-title="Program Kerja 2026">
+    <!-- ==================== SLIDE 5: PROKER 2026 SELESAI ==================== -->
+    <section class="slide flex items-center" data-title="Proker 2026 Selesai">
       <div class="max-w-6xl w-full mx-auto">
         <div class="reveal delay-1 flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
           <div>
-            <p class="text-xs sm:text-sm font-bold uppercase tracking-widest text-emerald-400 mb-1">Slide 05 • Eksekusi Program</p>
-            <h2 class="font-display font-bold text-2xl sm:text-4xl text-white">Program Kerja 2026</h2>
+            <p class="text-xs sm:text-sm font-bold uppercase tracking-widest text-emerald-400 mb-1">Slide 05 • Eksekusi 2026</p>
+            <h2 class="font-display font-bold text-2xl sm:text-4xl text-white">12 Program Kerja 2026</h2>
           </div>
           <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs sm:text-sm font-bold self-start sm:self-auto">
-            <i class="fa-solid fa-check-double"></i> 12 / 12 Selesai (100%)
+            <i class="fa-solid fa-check-double"></i> 12 / 12 SELESAI
           </span>
         </div>
 
@@ -579,11 +636,11 @@
           </div>
           <div class="glass-card glass-card-hover rounded-xl p-4 flex items-start gap-3">
             <i class="fa-solid fa-circle-check text-emerald-400 text-lg mt-0.5 shrink-0"></i>
-            <div><span class="text-[11px] font-bold text-slate-400">#02</span><p class="text-sm font-semibold text-slate-100">Bundling lengkap dengan fitur blast</p></div>
+            <div><span class="text-[11px] font-bold text-slate-400">#02</span><p class="text-sm font-semibold text-slate-100">Bundling lengkap + fitur blast</p></div>
           </div>
           <div class="glass-card glass-card-hover rounded-xl p-4 flex items-start gap-3">
             <i class="fa-solid fa-circle-check text-emerald-400 text-lg mt-0.5 shrink-0"></i>
-            <div><span class="text-[11px] font-bold text-slate-400">#03</span><p class="text-sm font-semibold text-slate-100">Tema baru (mix &amp; casual motion)</p></div>
+            <div><span class="text-[11px] font-bold text-slate-400">#03</span><p class="text-sm font-semibold text-slate-100">Tema baru mix &amp; casual motion</p></div>
           </div>
           <div class="glass-card glass-card-hover rounded-xl p-4 flex items-start gap-3">
             <i class="fa-solid fa-circle-check text-emerald-400 text-lg mt-0.5 shrink-0"></i>
@@ -595,7 +652,7 @@
           </div>
           <div class="glass-card glass-card-hover rounded-xl p-4 flex items-start gap-3">
             <i class="fa-solid fa-circle-check text-emerald-400 text-lg mt-0.5 shrink-0"></i>
-            <div><span class="text-[11px] font-bold text-slate-400">#06</span><p class="text-sm font-semibold text-slate-100">Penambahan laporan add-on penjualan</p></div>
+            <div><span class="text-[11px] font-bold text-slate-400">#06</span><p class="text-sm font-semibold text-slate-100">Penambahan laporan add-on</p></div>
           </div>
           <div class="glass-card glass-card-hover rounded-xl p-4 flex items-start gap-3">
             <i class="fa-solid fa-circle-check text-emerald-400 text-lg mt-0.5 shrink-0"></i>
@@ -607,11 +664,11 @@
           </div>
           <div class="glass-card glass-card-hover rounded-xl p-4 flex items-start gap-3">
             <i class="fa-solid fa-circle-check text-emerald-400 text-lg mt-0.5 shrink-0"></i>
-            <div><span class="text-[11px] font-bold text-slate-400">#09</span><p class="text-sm font-semibold text-slate-100">Free fitur blast / diskon tiap 2 pembelian</p></div>
+            <div><span class="text-[11px] font-bold text-slate-400">#09</span><p class="text-sm font-semibold text-slate-100">Free blast / diskon tiap 2 pembelian</p></div>
           </div>
           <div class="glass-card glass-card-hover rounded-xl p-4 flex items-start gap-3">
             <i class="fa-solid fa-circle-check text-emerald-400 text-lg mt-0.5 shrink-0"></i>
-            <div><span class="text-[11px] font-bold text-slate-400">#10</span><p class="text-sm font-semibold text-slate-100">Penyediaan ornamen tema mix</p></div>
+            <div><span class="text-[11px] font-bold text-slate-400">#10</span><p class="text-sm font-semibold text-slate-100">Penyediaan ornamen mix</p></div>
           </div>
           <div class="glass-card glass-card-hover rounded-xl p-4 flex items-start gap-3">
             <i class="fa-solid fa-circle-check text-emerald-400 text-lg mt-0.5 shrink-0"></i>
@@ -625,51 +682,48 @@
       </div>
     </section>
 
-    <!-- ==================== SLIDE 6: KENDALA & EVALUASI 2026 ==================== -->
-    <section class="slide flex items-center" data-title="Kendala &amp; Evaluasi">
+    <!-- ==================== SLIDE 6: KENDALA & SOLUSI 2026 ==================== -->
+    <section class="slide flex items-center" data-title="Kendala &amp; Solusi 2026">
       <div class="max-w-6xl w-full mx-auto">
         <div class="reveal delay-1 mb-6 md:mb-8">
           <p class="text-xs sm:text-sm font-bold uppercase tracking-widest text-rose-400 mb-1">Slide 06 • Evaluasi Operasional</p>
-          <h2 class="font-display font-bold text-2xl sm:text-4xl text-white">Kendala &amp; Solusi Saat Ini</h2>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl text-white">Kendala &amp; Solusi 2026</h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <!-- Issue 1 -->
           <div class="reveal delay-2 glass-card glass-card-hover rounded-2xl p-6 flex flex-col">
             <div class="w-12 h-12 rounded-2xl bg-rose-500/15 text-rose-400 flex items-center justify-center text-xl mb-5">
               <i class="fa-solid fa-mobile-screen-button"></i>
             </div>
             <span class="text-[11px] font-bold uppercase tracking-wider text-rose-300 mb-1.5">Kendala #01</span>
-            <h3 class="font-display font-bold text-lg text-white mb-3">Ponsel Admin 1 Sering Jamkot</h3>
+            <h3 class="font-display font-bold text-lg text-white mb-3">HP Admin 1 Sering Jamkot</h3>
             <div class="mt-auto pt-4 border-t border-slate-800/80">
-              <p class="text-xs font-semibold text-amber-300 mb-1"><i class="fa-solid fa-wrench mr-1.5"></i>Solusi Saat Ini</p>
+              <p class="text-xs font-semibold text-amber-300 mb-1"><i class="fa-solid fa-wrench mr-1.5"></i>Solusi &amp; Efektivitas</p>
               <p class="text-sm text-slate-300 leading-relaxed">Restart HP saat jamkot, namun dinilai kurang efisien karena terjadi berulang kali.</p>
             </div>
           </div>
 
-          <!-- Issue 2 -->
           <div class="reveal delay-3 glass-card glass-card-hover rounded-2xl p-6 flex flex-col">
             <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-xl mb-5">
               <i class="fa-solid fa-tags"></i>
             </div>
             <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-1.5">Kendala #02</span>
-            <h3 class="font-display font-bold text-lg text-white mb-3">Konsumen Mengira Undangan Gratis</h3>
+            <h3 class="font-display font-bold text-lg text-white mb-3">Konsumen Mengira Gratis</h3>
             <div class="mt-auto pt-4 border-t border-slate-800/80">
-              <p class="text-xs font-semibold text-emerald-300 mb-1"><i class="fa-solid fa-wrench mr-1.5"></i>Solusi Saat Ini</p>
-              <p class="text-sm text-slate-300 leading-relaxed">Memberikan penjelasan jasa berbayar (PL) serta langsung menanyakan budget konsumen.</p>
+              <p class="text-xs font-semibold text-emerald-300 mb-1"><i class="fa-solid fa-wrench mr-1.5"></i>Solusi &amp; Efektivitas</p>
+              <p class="text-sm text-slate-300 leading-relaxed">Menjelaskan bahwa jasa berbayar (memiliki PL) dan menanyakan budget konsumen di awal chat.</p>
             </div>
           </div>
 
-          <!-- Issue 3 -->
           <div class="reveal delay-4 glass-card glass-card-hover rounded-2xl p-6 flex flex-col">
             <div class="w-12 h-12 rounded-2xl bg-violet-500/15 text-violet-400 flex items-center justify-center text-xl mb-5">
               <i class="fa-solid fa-video-slash"></i>
             </div>
             <span class="text-[11px] font-bold uppercase tracking-wider text-violet-300 mb-1.5">Kendala #03</span>
-            <h3 class="font-display font-bold text-lg text-white mb-3">Viewers Live Menurun &amp; Sepi</h3>
+            <h3 class="font-display font-bold text-lg text-white mb-3">Viewers &amp; Interaksi Live Menurun</h3>
             <div class="mt-auto pt-4 border-t border-slate-800/80">
-              <p class="text-xs font-semibold text-rose-300 mb-1"><i class="fa-solid fa-wrench mr-1.5"></i>Solusi Saat Ini</p>
-              <p class="text-sm text-slate-300 leading-relaxed">Pembuatan pamflet live sudah dicoba, tetapi tetap kurang efektif meningkatkan interaksi.</p>
+              <p class="text-xs font-semibold text-rose-300 mb-1"><i class="fa-solid fa-wrench mr-1.5"></i>Solusi &amp; Efektivitas</p>
+              <p class="text-sm text-slate-300 leading-relaxed">Pembuatan pamflet live sudah dicoba, namun tetap kurang efektif mendongkrak interaksi.</p>
             </div>
           </div>
         </div>
@@ -685,64 +739,61 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-          <!-- Doughnut Chart -->
           <div class="reveal delay-2 lg:col-span-5 glass-card rounded-2xl p-5 flex items-center justify-center">
             <div class="relative w-full max-w-[290px] h-[270px] sm:h-[290px]">
               <canvas id="partnerChart"></canvas>
             </div>
           </div>
 
-          <!-- Partner List & Insight -->
           <div class="reveal delay-3 lg:col-span-7 flex flex-col gap-3">
-            <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-2.5">
-              <div class="flex items-center justify-between py-2 border-b border-slate-800/80">
-                <div class="flex items-center gap-3">
-                  <span class="w-3 h-3 rounded-full bg-indigo-500"></span>
-                  <span class="font-bold text-sm sm:text-base text-white">DIKITANIKAH</span>
-                </div>
-                <span class="text-sm font-bold text-indigo-300">24 orderan <span class="text-slate-400 font-normal">(~40,7%)</span></span>
-              </div>
-              <div class="flex items-center justify-between py-2 border-b border-slate-800/80">
-                <div class="flex items-center gap-3">
-                  <span class="w-3 h-3 rounded-full bg-violet-500"></span>
-                  <span class="font-medium text-sm text-slate-200">LEVEL UP PRODUCTION</span>
-                </div>
-                <span class="text-sm font-semibold text-slate-200">11 orderan</span>
-              </div>
-              <div class="flex items-center justify-between py-2 border-b border-slate-800/80">
-                <div class="flex items-center gap-3">
-                  <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
-                  <span class="font-medium text-sm text-slate-200">FT PRODUCTION</span>
-                </div>
-                <span class="text-sm font-semibold text-slate-200">9 orderan</span>
-              </div>
-              <div class="flex items-center justify-between py-2 border-b border-slate-800/80">
-                <div class="flex items-center gap-3">
-                  <span class="w-3 h-3 rounded-full bg-sky-400"></span>
-                  <span class="font-medium text-sm text-slate-200">INVIMATE OFFICIAL</span>
-                </div>
-                <span class="text-sm font-semibold text-slate-200">8 orderan</span>
-              </div>
-              <div class="flex items-center justify-between py-2 border-b border-slate-800/80">
-                <div class="flex items-center gap-3">
-                  <span class="w-3 h-3 rounded-full bg-amber-400"></span>
-                  <span class="font-medium text-sm text-slate-200">ALAWI PRINTING</span>
-                </div>
-                <span class="text-sm font-semibold text-slate-200">4 orderan</span>
-              </div>
-              <div class="flex items-center justify-between py-2">
-                <div class="flex items-center gap-3">
-                  <span class="w-3 h-3 rounded-full bg-rose-400"></span>
-                  <span class="font-medium text-sm text-slate-200">FIFIA CRAFT</span>
-                </div>
-                <span class="text-sm font-semibold text-slate-200">3 orderan</span>
-              </div>
+            <div class="glass-card rounded-2xl p-4 sm:p-5 overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-700/80 text-xs uppercase tracking-wider text-slate-400">
+                    <th class="pb-2.5 pr-3">Nama Partner</th>
+                    <th class="pb-2.5 px-3 text-right">Orderan</th>
+                    <th class="pb-2.5 pl-3 text-right">Porsi</th>
+                  </tr>
+                </thead>
+                <tbody class="text-sm">
+                  <tr class="border-b border-slate-800/70">
+                    <td class="py-2.5 pr-3 font-bold text-white flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>DIKITANIKAH</td>
+                    <td class="py-2.5 px-3 text-right font-bold text-indigo-300">24</td>
+                    <td class="py-2.5 pl-3 text-right font-bold text-indigo-300">40,7%</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70">
+                    <td class="py-2.5 pr-3 text-slate-200 flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-violet-500"></span>LEVEL UP PRODUCTION</td>
+                    <td class="py-2.5 px-3 text-right text-slate-200">11</td>
+                    <td class="py-2.5 pl-3 text-right text-slate-400">18,6%</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70">
+                    <td class="py-2.5 pr-3 text-slate-200 flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>FT PRODUCTION</td>
+                    <td class="py-2.5 px-3 text-right text-slate-200">9</td>
+                    <td class="py-2.5 pl-3 text-right text-slate-400">15,3%</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70">
+                    <td class="py-2.5 pr-3 text-slate-200 flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>INVIMATE OFFICIAL</td>
+                    <td class="py-2.5 px-3 text-right text-slate-200">8</td>
+                    <td class="py-2.5 pl-3 text-right text-slate-400">13,6%</td>
+                  </tr>
+                  <tr class="border-b border-slate-800/70">
+                    <td class="py-2.5 pr-3 text-slate-200 flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>ALAWI PRINTING</td>
+                    <td class="py-2.5 px-3 text-right text-slate-200">4</td>
+                    <td class="py-2.5 pl-3 text-right text-slate-400">6,8%</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-3 text-slate-200 flex items-center gap-2.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>FIFIA CRAFT</td>
+                    <td class="py-2.5 px-3 text-right text-slate-200">3</td>
+                    <td class="py-2.5 pl-3 text-right text-slate-400">5,1%</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
 
             <div class="glass-card rounded-xl p-4 border-l-4 border-l-amber-400 flex items-start gap-3">
               <i class="fa-solid fa-shield-halved text-amber-400 mt-0.5"></i>
               <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-                <strong class="text-amber-300">Insight Utama:</strong> Risiko konsentrasi tinggi karena <strong>40,7%</strong> orderan partner bertumpu pada satu akun dominan (DIKITANIKAH). Perlu diversifikasi akuisisi partner di 2027.
+                <strong class="text-amber-300">Risiko Konsentrasi:</strong> 40,7% penjualan partner bergantung pada DIKITANIKAH. Perlu diversifikasi akuisisi partner baru.
               </p>
             </div>
           </div>
@@ -750,61 +801,120 @@
       </div>
     </section>
 
-    <!-- ==================== SLIDE 8: RENCANA PROKER 2027 ==================== -->
-    <section class="slide flex items-center" data-title="Rencana Proker 2027">
+    <!-- ==================== SLIDE 8: RENCANA PROKER 2027 & KOMPETITOR ==================== -->
+    <section class="slide flex items-center" data-title="Rencana 2027 &amp; Kompetitor">
       <div class="max-w-6xl w-full mx-auto">
         <div class="reveal delay-1 mb-6">
-          <p class="text-xs sm:text-sm font-bold uppercase tracking-widest text-emerald-400 mb-1">Slide 08 • Arah Strategis 2027</p>
-          <h2 class="font-display font-bold text-2xl sm:text-4xl text-white">Rencana Proker 2027 &amp; Prioritas</h2>
+          <p class="text-xs sm:text-sm font-bold uppercase tracking-widest text-emerald-400 mb-1">Slide 08 • Arah Strategis</p>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl text-white">Rencana Proker 2027 &amp; Status Kompetitor</h2>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-5">
           <div class="reveal delay-2 glass-card glass-card-hover rounded-2xl p-5">
-            <span class="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center mb-3.5"><i class="fa-solid fa-table"></i></span>
-            <h3 class="font-display font-bold text-base sm:text-lg text-white mb-1.5">G Sheet Tema Unik</h3>
-            <p class="text-xs sm:text-sm text-slate-300">Halaman khusus tema kustom agar pencarian lebih cepat tanpa cek riwayat chat.</p>
+            <span class="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center mb-3"><i class="fa-solid fa-table"></i></span>
+            <h3 class="font-display font-bold text-base text-white mb-1">G Sheet Tema Unik</h3>
+            <p class="text-xs sm:text-sm text-slate-300">Halaman khusus tema kustom untuk mempercepat pencarian tanpa cek riwayat chat.</p>
           </div>
           <div class="reveal delay-3 glass-card glass-card-hover rounded-2xl p-5">
-            <span class="w-10 h-10 rounded-xl bg-violet-500/15 text-violet-400 flex items-center justify-center mb-3.5"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
-            <h3 class="font-display font-bold text-base sm:text-lg text-white mb-1.5">Remake Tema Non-Foto</h3>
-            <p class="text-xs sm:text-sm text-slate-300">Pembuatan ulang seluruh tema dengan tampilan non-foto untuk memperbanyak pilihan.</p>
+            <span class="w-10 h-10 rounded-xl bg-violet-500/15 text-violet-400 flex items-center justify-center mb-3"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+            <h3 class="font-display font-bold text-base text-white mb-1">Pembuatan Ulang Tema Non-Foto</h3>
+            <p class="text-xs sm:text-sm text-slate-300">Menyediakan semua tema dalam versi non-foto agar pilihan konsumen lebih beragam.</p>
           </div>
           <div class="reveal delay-4 glass-card glass-card-hover rounded-2xl p-5">
-            <span class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center mb-3.5"><i class="fa-solid fa-bolt"></i></span>
-            <h3 class="font-display font-bold text-base sm:text-lg text-white mb-1.5">Perbaikan Balas Cepat</h3>
-            <p class="text-xs sm:text-sm text-slate-300">Pembaruan teks respon cepat agar lebih menarik dan mudah dipahami konsumen.</p>
+            <span class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center mb-3"><i class="fa-solid fa-bolt"></i></span>
+            <h3 class="font-display font-bold text-base text-white mb-1">Perbaikan Balas Cepat</h3>
+            <p class="text-xs sm:text-sm text-slate-300">Memperbarui teks respon cepat agar lebih menarik dan mudah dipahami klien.</p>
           </div>
           <div class="reveal delay-5 glass-card glass-card-hover rounded-2xl p-5">
-            <span class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-3.5"><i class="fa-solid fa-phone-volume"></i></span>
-            <h3 class="font-display font-bold text-base sm:text-lg text-white mb-1.5">Konsultasi via Calling</h3>
-            <p class="text-xs sm:text-sm text-slate-300">Penawaran konsultasi langsung via telepon agar kebutuhan klien lebih jelas.</p>
+            <span class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-3"><i class="fa-solid fa-phone-volume"></i></span>
+            <h3 class="font-display font-bold text-base text-white mb-1">Konsultasi via Calling</h3>
+            <p class="text-xs sm:text-sm text-slate-300">Menawarkan konsultasi langsung via telepon agar kebutuhan klien lebih jelas.</p>
+          </div>
+          <div class="reveal delay-6 glass-card glass-card-hover rounded-2xl p-5 border-amber-400/35">
+            <span class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-3"><i class="fa-solid fa-laptop-code"></i></span>
+            <h3 class="font-display font-bold text-base text-white mb-1">Sistem Self-Service</h3>
+            <p class="text-xs sm:text-sm text-amber-200/90">[Scope perlu dilengkapi] Keterangan dan alur teknis belum dirinci dalam dokumen.</p>
           </div>
           <div class="reveal delay-6 glass-card glass-card-hover rounded-2xl p-5">
-            <span class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-3.5"><i class="fa-solid fa-laptop-code"></i></span>
-            <h3 class="font-display font-bold text-base sm:text-lg text-white mb-1.5">Sistem Self-Service</h3>
-            <p class="text-xs sm:text-sm text-slate-300">Penyediaan layanan mandiri (ruang lingkup &amp; keterangan masih perlu dirinci).</p>
-          </div>
-          <div class="reveal delay-6 glass-card glass-card-hover rounded-2xl p-5">
-            <span class="w-10 h-10 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center mb-3.5"><i class="fa-solid fa-headset"></i></span>
-            <h3 class="font-display font-bold text-base sm:text-lg text-white mb-1.5">Pelatihan CS</h3>
-            <p class="text-xs sm:text-sm text-slate-300">Meningkatkan kemampuan komunikasi admin dan penyelesaian masalah konsumen.</p>
+            <span class="w-10 h-10 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center mb-3"><i class="fa-solid fa-headset"></i></span>
+            <h3 class="font-display font-bold text-base text-white mb-1">Pelatihan Khusus CS</h3>
+            <p class="text-xs sm:text-sm text-slate-300">Meningkatkan skill komunikasi admin dan penyelesaian masalah konsumen.</p>
           </div>
         </div>
 
-        <!-- Status Data Callout -->
-        <div class="reveal delay-6 glass-card rounded-2xl p-4 sm:p-5 border border-rose-500/40 bg-rose-950/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="flex items-start sm:items-center gap-3.5">
-            <span class="w-10 h-10 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center shrink-0">
-              <i class="fa-solid fa-circle-exclamation text-lg"></i>
-            </span>
-            <div>
-              <p class="text-xs font-bold uppercase tracking-wider text-rose-300">Status Data</p>
-              <p class="text-sm text-slate-200">Poin 5 Kompetitor masih kosong &amp; perlu dilengkapi sebelum penetapan strategi 2027.</p>
-            </div>
+        <div class="reveal delay-6 glass-card rounded-2xl p-4 sm:p-5 border border-rose-500/40 bg-rose-950/20 flex items-start sm:items-center gap-3.5">
+          <span class="w-10 h-10 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-magnifying-glass-chart text-lg"></i>
+          </span>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-rose-300">Status Analisis Kompetitor (Poin 5)</p>
+            <p class="text-xs sm:text-sm text-slate-200 mt-0.5">
+              Tabel nama, kelebihan, dan kekurangan kompetitor masih <strong class="text-white">kosong</strong> — perlu segera diriset agar penetapan harga &amp; fitur 2027 tidak buta pasar.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 9: REKOMENDASI TINDAK LANJUT ==================== -->
+    <section class="slide flex items-center" data-title="Rekomendasi Tindak Lanjut">
+      <div class="max-w-6xl w-full mx-auto">
+        <div class="reveal delay-1 mb-6">
+          <p class="text-xs sm:text-sm font-bold uppercase tracking-widest text-indigo-400 mb-1">Slide 09 • Prioritas Eksekusi</p>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl text-white">Rekomendasi Tindak Lanjut</h2>
+        </div>
+
+        <div class="reveal delay-2 glass-card rounded-2xl p-4 sm:p-6 overflow-x-auto mb-6">
+          <table class="w-full text-left border-collapse min-w-[600px]">
+            <thead>
+              <tr class="border-b border-slate-700/80 text-xs uppercase tracking-wider text-slate-400">
+                <th class="pb-3 pr-4">Prioritas</th>
+                <th class="pb-3 px-4">Tindakan Utama</th>
+                <th class="pb-3 pl-4">Alasan / Tujuan</th>
+              </tr>
+            </thead>
+            <tbody class="text-sm">
+              <tr class="border-b border-slate-800/70">
+                <td class="py-4 pr-4 align-top">
+                  <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">Tinggi</span>
+                </td>
+                <td class="py-4 px-4 font-semibold text-white align-top">Lengkapi data Desember 2026 &amp; rapikan struktur periode Lebaran</td>
+                <td class="py-4 pl-4 text-slate-300 align-top">Memastikan perhitungan YoY akurat tanpa potensi bias musiman sebelum menetapkan target 2027.</td>
+              </tr>
+              <tr class="border-b border-slate-800/70">
+                <td class="py-4 pr-4 align-top">
+                  <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">Tinggi</span>
+                </td>
+                <td class="py-4 px-4 font-semibold text-white align-top">Riset kompetitor (Poin 5) &amp; lengkapi scope sistem Self-Service</td>
+                <td class="py-4 pl-4 text-slate-300 align-top">Menghindari keputusan produk/harga yang blind terhadap pasar serta memperjelas target proyek 2027.</td>
+              </tr>
+              <tr class="border-b border-slate-800/70">
+                <td class="py-4 pr-4 align-top">
+                  <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">Sedang</span>
+                </td>
+                <td class="py-4 px-4 font-semibold text-white align-top">Audit penurunan bulan puncak (Jan, Mar, Jun, Sep) &amp; strategi Live</td>
+                <td class="py-4 pl-4 text-slate-300 align-top">Mengganti taktik pamflet live yang kurang efektif dan memperjelas PL berbayar sejak awal chat.</td>
+              </tr>
+              <tr>
+                <td class="py-4 pr-4 align-top">
+                  <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">Sedang</span>
+                </td>
+                <td class="py-4 px-4 font-semibold text-white align-top">Diversifikasi akuisisi partner &amp; perbaiki layout laporan</td>
+                <td class="py-4 pl-4 text-slate-300 align-top">Mengurangi ketergantungan pada DIKITANIKAH (40,7%) dan menghilangkan kolom/teks terpotong.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="reveal delay-3 flex flex-col sm:flex-row items-center justify-between gap-4 glass-card rounded-2xl p-4 sm:p-5">
+          <div class="text-center sm:text-left">
+            <p class="font-display font-bold text-base text-white">Terima Kasih</p>
+            <p class="text-xs sm:text-sm text-slate-400">Siap digunakan untuk bahan rapat evaluasi &amp; perencanaan 2027.</p>
           </div>
           <button type="button" onclick="goToSlide(0)"
-            class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition self-start sm:self-auto shrink-0 cursor-pointer">
-            <i class="fa-solid fa-rotate-left mr-1.5"></i>Ulangi
+            class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-600 hover:from-indigo-400 hover:to-violet-500 text-white text-sm font-semibold transition cursor-pointer flex items-center gap-2">
+            <i class="fa-solid fa-rotate-left"></i>
+            <span>Kembali ke Awal</span>
           </button>
         </div>
       </div>
@@ -812,353 +922,379 @@
 
   </main>
 
-  <!-- Floating Bottom Navigation Bar -->
+  <!-- Floating Bottom Bar -->
   <nav aria-label="Kontrol Presentasi"
-    class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 glass-card rounded-2xl px-2.5 py-2 flex items-center gap-2 sm:gap-3 shadow-2xl border-slate-700/60">
+    class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 glass-card rounded-2xl px-2.5 py-2 flex items-center gap-2 sm:gap-2.5 shadow-2xl border-slate-700/70">
     <button id="btn-prev" type="button" aria-label="Slide Sebelumnya"
-      class="w-10 h-10 rounded-xl bg-slate-800/80 hover:bg-indigo-600 text-slate-200 hover:text-white flex items-center justify-center transition disabled:opacity-35 disabled:hover:bg-slate-800/80 cursor-pointer active:scale-95">
-      <i class="fa-solid fa-chevron-left text-sm"></i>
+      class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-800/80 hover:bg-indigo-600 text-slate-200 hover:text-white flex items-center justify-center transition disabled:opacity-35 disabled:hover:bg-slate-800/80 cursor-pointer active:scale-95">
+      <i class="fa-solid fa-chevron-left text-xs sm:text-sm"></i>
     </button>
 
-    <div id="dots-container" class="flex items-center gap-1.5 px-1.5">
-      <!-- Dots generated by JS -->
-    </div>
+    <div id="dots-container" class="hidden sm:flex items-center gap-1.5 px-1.5"></div>
+
+    <span id="bottom-slide-num" class="sm:hidden text-xs font-semibold text-slate-200 px-2">1 / 9</span>
 
     <button id="btn-next" type="button" aria-label="Slide Berikutnya"
-      class="w-10 h-10 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white flex items-center justify-center transition disabled:opacity-35 cursor-pointer active:scale-95">
-      <i class="fa-solid fa-chevron-right text-sm"></i>
+      class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white flex items-center justify-center transition disabled:opacity-35 cursor-pointer active:scale-95">
+      <i class="fa-solid fa-chevron-right text-xs sm:text-sm"></i>
+    </button>
+
+    <div class="w-px h-6 bg-slate-700/80 mx-0.5"></div>
+
+    <button id="btn-fullscreen" type="button" aria-label="Layar Penuh"
+      class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-200 hover:text-white flex items-center justify-center transition cursor-pointer active:scale-95">
+      <i id="icon-fullscreen" class="fa-solid fa-expand text-xs sm:text-sm"></i>
     </button>
   </nav>
 
   <script>
-    const slides = Array.from(document.querySelectorAll('.slide'));
-    const totalSlides = slides.length;
-    let currentSlide = 0;
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const totalSlides = slides.length;
+      let currentSlide = 0;
 
-    let ordersChartInstance = null;
-    let ordersChartType = 'line';
-    let partnerChartInstance = null;
+      let ordersChartInstance = null;
+      let ordersChartType = 'line';
+      let partnerChartInstance = null;
 
-    const topProgress = document.getElementById('top-progress');
-    const headerSlideNum = document.getElementById('header-slide-num');
-    const btnPrev = document.getElementById('btn-prev');
-    const btnNext = document.getElementById('btn-next');
-    const dotsContainer = document.getElementById('dots-container');
-    const drawerLinks = document.getElementById('drawer-links');
-    const navDrawer = document.getElementById('nav-drawer');
-    const drawerBackdrop = document.getElementById('drawer-backdrop');
-    const btnMenu = document.getElementById('btn-menu');
-    const btnCloseDrawer = document.getElementById('btn-close-drawer');
-    const btnFullscreen = document.getElementById('btn-fullscreen');
-    const iconFullscreen = document.getElementById('icon-fullscreen');
+      const topProgress = document.getElementById('top-progress');
+      const headerSlideNum = document.getElementById('header-slide-num');
+      const bottomSlideNum = document.getElementById('bottom-slide-num');
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+      const dotsContainer = document.getElementById('dots-container');
+      const drawerLinks = document.getElementById('drawer-links');
+      const navDrawer = document.getElementById('nav-drawer');
+      const drawerBackdrop = document.getElementById('drawer-backdrop');
+      const btnMenu = document.getElementById('btn-menu');
+      const btnCloseDrawer = document.getElementById('btn-close-drawer');
+      const btnFullscreen = document.getElementById('btn-fullscreen');
+      const iconFullscreen = document.getElementById('icon-fullscreen');
+      const btnLine = document.getElementById('btn-chart-line');
+      const btnBar = document.getElementById('btn-chart-bar');
 
-    // Build Navigation Dots & Drawer Menu
-    function buildNavigation() {
-      dotsContainer.innerHTML = '';
-      drawerLinks.innerHTML = '';
+      function buildNavigation() {
+        if (dotsContainer) dotsContainer.innerHTML = '';
+        if (drawerLinks) drawerLinks.innerHTML = '';
 
-      slides.forEach((slide, idx) => {
-        // Bottom dot
-        const dot = document.createElement('button');
-        dot.type = 'button';
-        dot.setAttribute('aria-label', `Ke Slide ${idx + 1}`);
-        dot.className = 'h-2 rounded-full transition-all duration-300 cursor-pointer ' +
-          (idx === 0 ? 'w-6 bg-indigo-400' : 'w-2 bg-slate-600 hover:bg-slate-400');
-        dot.addEventListener('click', () => goToSlide(idx));
-        dotsContainer.appendChild(dot);
+        slides.forEach(function (slide, idx) {
+          if (dotsContainer) {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.setAttribute('aria-label', 'Ke Slide ' + (idx + 1));
+            dot.className = 'h-2 rounded-full transition-all duration-300 cursor-pointer ' +
+              (idx === 0 ? 'w-6 bg-indigo-400' : 'w-2 bg-slate-600 hover:bg-slate-400');
+            dot.addEventListener('click', function () { window.goToSlide(idx); });
+            dotsContainer.appendChild(dot);
+          }
 
-        // Drawer link
-        const title = slide.getAttribute('data-title') || `Slide ${idx + 1}`;
-        const link = document.createElement('button');
-        link.type = 'button';
-        link.className = 'w-full text-left px-3.5 py-2.5 rounded-xl flex items-center gap-3 transition cursor-pointer text-sm';
-        link.innerHTML = `
-          <span class="w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center shrink-0">0${idx + 1}</span>
-          <span class="font-medium truncate">${title}</span>
-        `;
-        link.addEventListener('click', () => {
-          goToSlide(idx);
-          closeDrawer();
+          if (drawerLinks) {
+            const title = slide.getAttribute('data-title') || ('Slide ' + (idx + 1));
+            const link = document.createElement('button');
+            link.type = 'button';
+            link.className = 'w-full text-left px-3.5 py-2.5 rounded-xl flex items-center gap-3 transition cursor-pointer text-sm';
+            link.innerHTML =
+              '<span class="w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center shrink-0">0' + (idx + 1) + '</span>' +
+              '<span class="font-medium truncate">' + title + '</span>';
+            link.addEventListener('click', function () {
+              window.goToSlide(idx);
+              window.closeDrawer();
+            });
+            drawerLinks.appendChild(link);
+          }
         });
-        drawerLinks.appendChild(link);
-      });
-    }
+      }
 
-    function updateNavUI() {
-      const pct = ((currentSlide + 1) / totalSlides) * 100;
-      topProgress.style.width = `${pct}%`;
-      headerSlideNum.textContent = String(currentSlide + 1).padStart(2, '0');
-      btnPrev.disabled = currentSlide === 0;
-      btnNext.disabled = currentSlide === totalSlides - 1;
+      function updateNavUI() {
+        const pct = ((currentSlide + 1) / totalSlides) * 100;
+        if (topProgress) topProgress.style.width = pct + '%';
+        if (headerSlideNum) headerSlideNum.textContent = String(currentSlide + 1);
+        if (bottomSlideNum) bottomSlideNum.textContent = (currentSlide + 1) + ' / ' + totalSlides;
+        if (btnPrev) btnPrev.disabled = currentSlide === 0;
+        if (btnNext) btnNext.disabled = currentSlide === totalSlides - 1;
 
-      // Update dots
-      Array.from(dotsContainer.children).forEach((dot, idx) => {
-        dot.className = 'h-2 rounded-full transition-all duration-300 cursor-pointer ' +
-          (idx === currentSlide ? 'w-6 bg-indigo-400' : 'w-2 bg-slate-600 hover:bg-slate-400');
-      });
-
-      // Update drawer active link
-      Array.from(drawerLinks.children).forEach((link, idx) => {
-        const badge = link.querySelector('span');
-        if (idx === currentSlide) {
-          link.className = 'w-full text-left px-3.5 py-2.5 rounded-xl flex items-center gap-3 transition cursor-pointer text-sm bg-indigo-500/20 border border-indigo-400/30 text-white';
-          badge.className = 'w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 bg-indigo-500 text-white';
-        } else {
-          link.className = 'w-full text-left px-3.5 py-2.5 rounded-xl flex items-center gap-3 transition cursor-pointer text-sm text-slate-300 hover:bg-slate-800/70 hover:text-white border border-transparent';
-          badge.className = 'w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 bg-slate-800 text-slate-400';
+        if (dotsContainer) {
+          Array.from(dotsContainer.children).forEach(function (dot, idx) {
+            dot.className = 'h-2 rounded-full transition-all duration-300 cursor-pointer ' +
+              (idx === currentSlide ? 'w-6 bg-indigo-400' : 'w-2 bg-slate-600 hover:bg-slate-400');
+          });
         }
-      });
-    }
 
-    // Counter-Up Animation
-    function animateCounters(slideEl) {
-      const counters = slideEl.querySelectorAll('.counter');
-      counters.forEach((el) => {
-        const target = Number(el.getAttribute('data-target') || 0);
-        const format = el.getAttribute('data-format');
-        const duration = 900;
-        const start = performance.now();
-
-        function step(now) {
-          const progress = Math.min((now - start) / duration, 1);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          const value = Math.round(eased * target);
-          el.textContent = format === 'id' ? value.toLocaleString('id-ID') : String(value);
-          if (progress < 1) requestAnimationFrame(step);
+        if (drawerLinks) {
+          Array.from(drawerLinks.children).forEach(function (link, idx) {
+            const badge = link.querySelector('span');
+            if (idx === currentSlide) {
+              link.className = 'w-full text-left px-3.5 py-2.5 rounded-xl flex items-center gap-3 transition cursor-pointer text-sm bg-indigo-500/20 border border-indigo-400/35 text-white';
+              if (badge) badge.className = 'w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 bg-indigo-500 text-white';
+            } else {
+              link.className = 'w-full text-left px-3.5 py-2.5 rounded-xl flex items-center gap-3 transition cursor-pointer text-sm text-slate-300 hover:bg-slate-800/70 hover:text-white border border-transparent';
+              if (badge) badge.className = 'w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 bg-slate-800 text-slate-400';
+            }
+          });
         }
-        requestAnimationFrame(step);
-      });
-    }
+      }
 
-    // Theme Bar Fill Animation
-    function animateThemeBars(slideEl) {
-      const bars = slideEl.querySelectorAll('.theme-bar-fill');
-      bars.forEach((bar) => {
-        bar.style.width = '0%';
-        setTimeout(() => {
-          bar.style.width = bar.getAttribute('data-width') || '0%';
-        }, 180);
-      });
-    }
+      function animateCounters(slideEl) {
+        const counters = slideEl.querySelectorAll('.counter');
+        counters.forEach(function (el) {
+          const target = parseFloat(el.getAttribute('data-target') || '0');
+          const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+          const format = el.getAttribute('data-format');
+          const duration = 900;
+          const start = performance.now();
 
-    // Chart.js: Slide 3 Orders Comparison
-    function renderOrdersChart(type = 'line') {
-      const canvas = document.getElementById('ordersChart');
-      if (!canvas) return;
-      if (ordersChartInstance) ordersChartInstance.destroy();
+          function step(now) {
+            const progress = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const current = eased * target;
 
-      ordersChartType = type;
-      const labels = ['Jan', 'Feb', 'Mar', 'Lebaran', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-      const data2025 = [456, 225, 374, 109, 313, 555, 320, 226, 339, 412, 235, 265, 297];
-      const data2026 = [216, 181, 209, 79, 369, 399, 182, 229, 320, 237, 235, 276, null];
-
-      ordersChartInstance = new Chart(canvas, {
-        type: type,
-        data: {
-          labels,
-          datasets: [
-            {
-              label: 'Orderan 2025',
-              data: data2025,
-              borderColor: '#94a3b8',
-              backgroundColor: type === 'bar' ? 'rgba(148, 163, 184, 0.55)' : 'rgba(148, 163, 184, 0.12)',
-              borderWidth: 2.5,
-              tension: 0.35,
-              fill: type === 'line',
-              borderRadius: type === 'bar' ? 6 : 0,
-              pointRadius: 4,
-              pointHoverRadius: 6,
-            },
-            {
-              label: 'Orderan 2026',
-              data: data2026,
-              borderColor: '#818cf8',
-              backgroundColor: type === 'bar' ? 'rgba(99, 102, 241, 0.85)' : 'rgba(99, 102, 241, 0.22)',
-              borderWidth: 3,
-              tension: 0.35,
-              fill: type === 'line',
-              borderRadius: type === 'bar' ? 6 : 0,
-              pointBackgroundColor: '#34d399',
-              pointBorderColor: '#0f172a',
-              pointBorderWidth: 2,
-              pointRadius: 5,
-              pointHoverRadius: 7,
-              spanGaps: false,
+            if (decimals > 0) {
+              el.textContent = current.toFixed(decimals).replace('.', ',');
+            } else if (format === 'id') {
+              el.textContent = Math.round(current).toLocaleString('id-ID');
+            } else {
+              el.textContent = String(Math.round(current));
             }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          animation: { duration: 900, easing: 'easeOutQuart' },
-          interaction: { mode: 'index', intersect: false },
-          plugins: {
-            legend: {
-              position: 'top',
-              labels: { color: '#e2e8f0', font: { family: 'Inter', size: 12, weight: '600' }, usePointStyle: true, padding: 16 }
-            },
-            tooltip: {
-              backgroundColor: 'rgba(15, 23, 42, 0.95)',
-              titleColor: '#f8fafc',
-              bodyColor: '#cbd5e1',
-              borderColor: 'rgba(99, 102, 241, 0.5)',
-              borderWidth: 1,
-              padding: 12,
-              cornerRadius: 10
-            }
+            if (progress < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        });
+      }
+
+      function animateThemeBars(slideEl) {
+        const bars = slideEl.querySelectorAll('.theme-bar-fill');
+        bars.forEach(function (bar) {
+          bar.style.width = '0%';
+          setTimeout(function () {
+            bar.style.width = bar.getAttribute('data-width') || '0%';
+          }, 160);
+        });
+      }
+
+      function renderOrdersChart(type) {
+        if (typeof Chart === 'undefined') return;
+        const canvas = document.getElementById('ordersChart');
+        if (!canvas) return;
+        if (ordersChartInstance) ordersChartInstance.destroy();
+
+        ordersChartType = type || 'line';
+        const labels = ['Jan', 'Feb', 'Mar', 'Lebaran', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov'];
+        const data2025 = [456, 225, 374, 109, 313, 555, 320, 226, 339, 412, 235, 265];
+        const data2026 = [216, 181, 209, 79, 369, 399, 182, 229, 320, 237, 235, 276];
+
+        ordersChartInstance = new Chart(canvas, {
+          type: ordersChartType,
+          data: {
+            labels: labels,
+            datasets: [
+              {
+                label: 'Orderan 2025',
+                data: data2025,
+                borderColor: '#94a3b8',
+                backgroundColor: ordersChartType === 'bar' ? 'rgba(148, 163, 184, 0.58)' : 'rgba(148, 163, 184, 0.12)',
+                borderWidth: 2.5,
+                tension: 0.35,
+                fill: ordersChartType === 'line',
+                borderRadius: ordersChartType === 'bar' ? 6 : 0,
+                pointRadius: 4,
+                pointHoverRadius: 6
+              },
+              {
+                label: 'Orderan 2026',
+                data: data2026,
+                borderColor: '#818cf8',
+                backgroundColor: ordersChartType === 'bar' ? 'rgba(99, 102, 241, 0.85)' : 'rgba(99, 102, 241, 0.22)',
+                borderWidth: 3,
+                tension: 0.35,
+                fill: ordersChartType === 'line',
+                borderRadius: ordersChartType === 'bar' ? 6 : 0,
+                pointBackgroundColor: '#34d399',
+                pointBorderColor: '#0f172a',
+                pointBorderWidth: 2,
+                pointRadius: 5,
+                pointHoverRadius: 7
+              }
+            ]
           },
-          scales: {
-            x: {
-              grid: { color: 'rgba(148, 163, 184, 0.08)' },
-              ticks: { color: '#94a3b8', font: { family: 'Inter', size: 11 } }
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: { duration: 850, easing: 'easeOutQuart' },
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: {
+                position: 'top',
+                labels: { color: '#e2e8f0', font: { family: 'Inter', size: 12, weight: '600' }, usePointStyle: true, padding: 14 }
+              },
+              tooltip: {
+                backgroundColor: 'rgba(15, 23, 42, 0.95)',
+                titleColor: '#f8fafc',
+                bodyColor: '#cbd5e1',
+                borderColor: 'rgba(99, 102, 241, 0.5)',
+                borderWidth: 1,
+                padding: 12,
+                cornerRadius: 10
+              }
             },
-            y: {
-              beginAtZero: true,
-              grid: { color: 'rgba(148, 163, 184, 0.08)' },
-              ticks: { color: '#94a3b8', font: { family: 'Inter', size: 11 } }
+            scales: {
+              x: {
+                grid: { color: 'rgba(148, 163, 184, 0.08)' },
+                ticks: { color: '#94a3b8', font: { family: 'Inter', size: 11 } }
+              },
+              y: {
+                beginAtZero: true,
+                grid: { color: 'rgba(148, 163, 184, 0.08)' },
+                ticks: { color: '#94a3b8', font: { family: 'Inter', size: 11 } }
+              }
             }
           }
-        }
-      });
-    }
+        });
+      }
 
-    // Chart.js: Slide 7 Partner Doughnut
-    function renderPartnerChart() {
-      const canvas = document.getElementById('partnerChart');
-      if (!canvas) return;
-      if (partnerChartInstance) partnerChartInstance.destroy();
+      function renderPartnerChart() {
+        if (typeof Chart === 'undefined') return;
+        const canvas = document.getElementById('partnerChart');
+        if (!canvas) return;
+        if (partnerChartInstance) partnerChartInstance.destroy();
 
-      partnerChartInstance = new Chart(canvas, {
-        type: 'doughnut',
-        data: {
-          labels: ['DIKITANIKAH', 'LEVEL UP PROD.', 'FT PRODUCTION', 'INVIMATE OFFICIAL', 'ALAWI PRINTING', 'FIFIA CRAFT'],
-          datasets: [{
-            data: [24, 11, 9, 8, 4, 3],
-            backgroundColor: ['#6366f1', '#8b5cf6', '#34d399', '#38bdf8', '#fbbf24', '#fb7185'],
-            borderColor: '#0f172a',
-            borderWidth: 3,
-            hoverOffset: 10
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          cutout: '64%',
-          animation: { duration: 950, animateRotate: true, animateScale: true },
-          plugins: {
-            legend: { display: false },
-            tooltip: {
-              backgroundColor: 'rgba(15, 23, 42, 0.95)',
-              titleColor: '#f8fafc',
-              bodyColor: '#cbd5e1',
-              borderColor: 'rgba(139, 92, 246, 0.5)',
-              borderWidth: 1,
-              padding: 10,
-              cornerRadius: 10,
-              callbacks: {
-                label: (ctx) => {
-                  const total = 59;
-                  const pct = ((ctx.parsed / total) * 100).toFixed(1);
-                  return ` ${ctx.parsed} orderan (${pct}%)`;
+        partnerChartInstance = new Chart(canvas, {
+          type: 'doughnut',
+          data: {
+            labels: ['DIKITANIKAH', 'LEVEL UP PROD.', 'FT PRODUCTION', 'INVIMATE OFFICIAL', 'ALAWI PRINTING', 'FIFIA CRAFT'],
+            datasets: [{
+              data: [24, 11, 9, 8, 4, 3],
+              backgroundColor: ['#6366f1', '#8b5cf6', '#34d399', '#38bdf8', '#fbbf24', '#fb7185'],
+              borderColor: '#0f172a',
+              borderWidth: 3,
+              hoverOffset: 10
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '64%',
+            animation: { duration: 900, animateRotate: true, animateScale: true },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: 'rgba(15, 23, 42, 0.95)',
+                titleColor: '#f8fafc',
+                bodyColor: '#cbd5e1',
+                borderColor: 'rgba(139, 92, 246, 0.5)',
+                borderWidth: 1,
+                padding: 10,
+                cornerRadius: 10,
+                callbacks: {
+                  label: function (ctx) {
+                    const pct = ((ctx.parsed / 59) * 100).toFixed(1);
+                    return ' ' + ctx.parsed + ' orderan (' + pct + '%)';
+                  }
                 }
               }
             }
           }
+        });
+      }
+
+      window.goToSlide = function (index) {
+        if (index < 0 || index >= totalSlides) return;
+        slides[currentSlide].classList.remove('active');
+        currentSlide = index;
+        const activeSlide = slides[currentSlide];
+        activeSlide.scrollTop = 0;
+        activeSlide.classList.add('active');
+        updateNavUI();
+
+        if (currentSlide === 1) animateCounters(activeSlide);
+        if (currentSlide === 2) setTimeout(function () { renderOrdersChart(ordersChartType); }, 120);
+        if (currentSlide === 3) animateThemeBars(activeSlide);
+        if (currentSlide === 6) setTimeout(function () { renderPartnerChart(); }, 120);
+      };
+
+      window.openDrawer = function () {
+        if (navDrawer) navDrawer.classList.add('open');
+        if (drawerBackdrop) drawerBackdrop.classList.add('open');
+      };
+
+      window.closeDrawer = function () {
+        if (navDrawer) navDrawer.classList.remove('open');
+        if (drawerBackdrop) drawerBackdrop.classList.remove('open');
+      };
+
+      if (btnPrev) btnPrev.addEventListener('click', function () { window.goToSlide(currentSlide - 1); });
+      if (btnNext) btnNext.addEventListener('click', function () { window.goToSlide(currentSlide + 1); });
+      if (btnMenu) btnMenu.addEventListener('click', window.openDrawer);
+      if (btnCloseDrawer) btnCloseDrawer.addEventListener('click', window.closeDrawer);
+      if (drawerBackdrop) drawerBackdrop.addEventListener('click', window.closeDrawer);
+
+      if (btnLine && btnBar) {
+        btnLine.addEventListener('click', function () {
+          btnLine.className = 'px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition cursor-pointer';
+          btnBar.className = 'px-3.5 py-2 rounded-xl text-xs font-semibold glass-card text-slate-300 hover:text-white transition cursor-pointer';
+          renderOrdersChart('line');
+        });
+        btnBar.addEventListener('click', function () {
+          btnBar.className = 'px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition cursor-pointer';
+          btnLine.className = 'px-3.5 py-2 rounded-xl text-xs font-semibold glass-card text-slate-300 hover:text-white transition cursor-pointer';
+          renderOrdersChart('bar');
+        });
+      }
+
+      if (btnFullscreen) {
+        btnFullscreen.addEventListener('click', function () {
+          if (!document.fullscreenElement) {
+            if (document.documentElement.requestFullscreen) {
+              document.documentElement.requestFullscreen().catch(function () {});
+            }
+          } else if (document.exitFullscreen) {
+            document.exitFullscreen().catch(function () {});
+          }
+        });
+      }
+
+      document.addEventListener('fullscreenchange', function () {
+        if (iconFullscreen) {
+          iconFullscreen.className = document.fullscreenElement ? 'fa-solid fa-compress text-xs sm:text-sm' : 'fa-solid fa-expand text-xs sm:text-sm';
         }
       });
-    }
 
-    function goToSlide(index) {
-      if (index < 0 || index >= totalSlides) return;
-      slides[currentSlide].classList.remove('active');
-      currentSlide = index;
-      const activeSlide = slides[currentSlide];
-      activeSlide.scrollTop = 0;
-      activeSlide.classList.add('active');
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === ' ') {
+          e.preventDefault();
+          window.goToSlide(currentSlide + 1);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          window.goToSlide(currentSlide - 1);
+        } else if (e.key === 'Escape') {
+          window.closeDrawer();
+        }
+      });
+
+      let touchStartX = 0;
+      let touchStartY = 0;
+      const viewport = document.getElementById('slides-viewport');
+      if (viewport) {
+        viewport.addEventListener('touchstart', function (e) {
+          if (e.changedTouches && e.changedTouches.length > 0) {
+            touchStartX = e.changedTouches[0].screenX;
+            touchStartY = e.changedTouches[0].screenY;
+          }
+        }, { passive: true });
+        viewport.addEventListener('touchend', function (e) {
+          if (e.changedTouches && e.changedTouches.length > 0) {
+            const dx = e.changedTouches[0].screenX - touchStartX;
+            const dy = e.changedTouches[0].screenY - touchStartY;
+            if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+              if (dx < 0) window.goToSlide(currentSlide + 1);
+              else window.goToSlide(currentSlide - 1);
+            }
+          }
+        }, { passive: true });
+      }
+
+      buildNavigation();
       updateNavUI();
-
-      // Trigger slide-specific motion animations
-      if (currentSlide === 1) animateCounters(activeSlide);
-      if (currentSlide === 2) setTimeout(() => renderOrdersChart(ordersChartType), 120);
-      if (currentSlide === 3) animateThemeBars(activeSlide);
-      if (currentSlide === 6) setTimeout(() => renderPartnerChart(), 120);
-    }
-
-    function openDrawer() {
-      navDrawer.classList.add('open');
-      drawerBackdrop.classList.add('open');
-    }
-    function closeDrawer() {
-      navDrawer.classList.remove('open');
-      drawerBackdrop.classList.remove('open');
-    }
-
-    // Event Listeners
-    btnPrev.addEventListener('click', () => goToSlide(currentSlide - 1));
-    btnNext.addEventListener('click', () => goToSlide(currentSlide + 1));
-    btnMenu.addEventListener('click', openDrawer);
-    btnCloseDrawer.addEventListener('click', closeDrawer);
-    drawerBackdrop.addEventListener('click', closeDrawer);
-
-    // Chart Type Toggle (Slide 3)
-    const btnLine = document.getElementById('btn-chart-line');
-    const btnBar = document.getElementById('btn-chart-bar');
-    btnLine.addEventListener('click', () => {
-      btnLine.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition cursor-pointer';
-      btnBar.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold glass-card text-slate-300 hover:text-white transition cursor-pointer';
-      renderOrdersChart('line');
-    });
-    btnBar.addEventListener('click', () => {
-      btnBar.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition cursor-pointer';
-      btnLine.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold glass-card text-slate-300 hover:text-white transition cursor-pointer';
-      renderOrdersChart('bar');
-    });
-
-    // Fullscreen Toggle
-    btnFullscreen.addEventListener('click', () => {
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen?.().catch(() => {});
-      } else {
-        document.exitFullscreen?.().catch(() => {});
-      }
-    });
-    document.addEventListener('fullscreenchange', () => {
-      iconFullscreen.className = document.fullscreenElement ? 'fa-solid fa-compress text-sm' : 'fa-solid fa-expand text-sm';
-    });
-
-    // Keyboard Navigation
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight' || e.key === ' ') {
-        e.preventDefault();
-        goToSlide(currentSlide + 1);
-      } else if (e.key === 'ArrowLeft') {
-        e.preventDefault();
-        goToSlide(currentSlide - 1);
-      } else if (e.key === 'Escape') {
-        closeDrawer();
-      }
-    });
-
-    // Touch Swipe Navigation for Mobile
-    let touchStartX = 0;
-    let touchStartY = 0;
-    const viewport = document.getElementById('slides-viewport');
-    viewport.addEventListener('touchstart', (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-      touchStartY = e.changedTouches[0].screenY;
-    }, { passive: true });
-    viewport.addEventListener('touchend', (e) => {
-      const dx = e.changedTouches[0].screenX - touchStartX;
-      const dy = e.changedTouches[0].screenY - touchStartY;
-      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-        if (dx < 0) goToSlide(currentSlide + 1);
-        else goToSlide(currentSlide - 1);
-      }
-    }, { passive: true });
-
-    // Initialize
-    buildNavigation();
-    updateNavUI();
+    })();
   </script>
 </body>
 </html>
